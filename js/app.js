@@ -15,6 +15,7 @@ const map = L.map("map", {
 });
 
 L.control.zoom({ position: "bottomright" }).addTo(map);
+map.attributionControl.setPrefix("Цифровой атлас КЧР");
 
 const tileUrl = "https://" + "{s}.tile.openstreetmap.org" + "/{z}/{x}/{y}.png";
 const osmLayer = L.tileLayer(tileUrl, {
