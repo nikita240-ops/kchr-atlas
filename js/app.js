@@ -19,7 +19,7 @@ map.attributionControl.setPrefix("Цифровой атлас КЧР");
 
 const tileUrl = "https://" + "{s}.tile.openstreetmap.org" + "/{z}/{x}/{y}.png";
 const osmLayer = L.tileLayer(tileUrl, {
-  attribution: "© OpenStreetMap | Цифровой атлас КЧР"
+  attribution: "© OpenStreetMap"
 });
 
 osmLayer.on("tileerror", () => {
