@@ -1,4 +1,4 @@
-const CACHE_NAME = "kchr-atlas-v2";
+const CACHE_NAME = "kchr-atlas-v10";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
