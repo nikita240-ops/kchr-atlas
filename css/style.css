@@ -99,15 +99,47 @@ body, html, #app { height: 100%; width: 100%; overflow: hidden; background: #e2e
   background: #334155; color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem;
 }
 
-/* Адаптация под смартфоны (шторка снизу) */
+/* Визуальная ручка-ползунок для свайпа на телефоне */
+.drawer-handle {
+  display: none;
+}
+
 @media (max-width: 768px) {
-  .topbar { top: 8px; left: 8px; right: 8px; padding: 10px 12px; }
-  #searchInput { width: 100%; }
+  .topbar {
+    top: 8px; left: 8px; right: 8px; padding: 10px 12px; gap: 8px;
+  }
+  .brand-badge { padding: 6px 8px; font-size: 0.85rem; }
+  .brand h1 { font-size: 0.95rem; }
+  .brand p { font-size: 0.72rem; }
+
+  .controls { width: 100%; gap: 6px; }
+  #searchInput { width: 100%; padding: 7px 10px; font-size: 0.85rem; }
+
+  /* Фильтры в одну компактную строку с горизонтальным скроллом */
+  .filters {
+    width: 100%; flex-wrap: nowrap; overflow-x: auto;
+    gap: 5px; padding-bottom: 2px; scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .filter-btn {
+    white-space: nowrap; flex-shrink: 0;
+    padding: 5px 9px; font-size: 0.74rem;
+  }
+
+  .install-btn { width: 100%; padding: 7px; font-size: 0.82rem; }
+
+  /* Нижняя шторка с ручкой для свайпа */
   .drawer {
     top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-width: 100%;
-    height: 68vh; border-radius: 20px 20px 0 0;
+    height: 66vh; border-radius: 20px 20px 0 0;
   }
   .drawer.closed { transform: translateY(105%); }
+
+  .drawer-handle {
+    display: block; width: 40px; height: 5px; background: #cbd5e1;
+    border-radius: 99px; margin: 10px auto 6px; flex-shrink: 0;
+  }
+  .hero-img { height: 175px; }
 }
 
 .leaflet-interactive:focus { outline: none; }
