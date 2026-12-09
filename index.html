@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f4c3a" />
+  <title>Цифровой атлас КЧР</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="vendor/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">КЧР</span>
+        <div>
+          <h1>Цифровой атлас</h1>
+          <p>Карачаево-Черкесская Республика</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input type="search" id="searchInput" placeholder="Поиск района, города, места..." autocomplete="off" />
+        <div class="filters">
+          <button class="filter-btn active" data-layer="districts">Районы</button>
+          <button class="filter-btn active" data-layer="centers">Райцентры и города</button>
+          <button class="filter-btn active" data-layer="landmarks">Достопримечательности</button>
+        </div>
+        <button id="installBtn" class="install-btn hidden">Установить приложение</button>
+      </div>
+    </header>
+
+    <main id="map"></main>
+
+    <aside id="infoDrawer" class="drawer closed">
+      <button id="closeDrawer" class="close-btn" aria-label="Закрыть">✕</button>
+      <div id="drawerContent" class="drawer-content"></div>
+    </aside>
+
+    <div id="offlineBadge" class="offline-badge hidden">Автономный режим (оффлайн)</div>
+  </div>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
