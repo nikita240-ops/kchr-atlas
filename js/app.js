@@ -4,15 +4,36 @@ const kchrBounds = L.latLngBounds(
   [44.55, 42.80]
 );
 
+// Надёжно определяем мобильный экран (по сенсорному вводу или портретной ширине)
+const isMobile = window.matchMedia("(max-width: 768px)").matches || ("ontouchstart" in window && window.innerWidth < 1024);
+
 const map = L.map("map", {
-  center: [43.92, 41.85],
-  zoom: 9,
-  minZoom: 9,
+  center: [43.88, 41.80],
+  zoom: isMobile ? 7.75 : 9,
+  minZoom: isMobile ? 7.25 : 9,
+  zoomSnap: 0.25,
+  zoomDelta: 0.5,
   maxZoom: 16,
   maxBounds: kchrBounds,
   maxBoundsViscosity: 1.0,
   zoomControl: false
 });
+
+function updateMapZoomLimits() {
+  const narrowScreen = window.innerWidth <= 850;
+  map.setMinZoom(narrowScreen ? 7.75 : 9);
+}
+
+// Запускаем при загрузке и при любом изменении размера окна / повороте телефона
+updateMapZoomLimits();
+window.addEventListener("resize", updateMapZoomLimits);
+
+// Автоматически вписываем всю КЧР в текущий размер экрана
+if (window.innerWidth <= 850) {
+  map.setView([43.82, 41.70], 7.75);
+} else {
+  map.setView([43.88, 41.68], 9);
+}
 
 L.control.zoom({ position: "bottomright" }).addTo(map);
 map.attributionControl.setPrefix("Цифровой атлас КЧР");
@@ -280,6 +301,46 @@ window.openLandmarkById = (id) => {
 document.getElementById("closeDrawer").addEventListener("click", () => {
   document.getElementById("infoDrawer").classList.add("closed");
 });
+
+// Закрытие нижней шторки свайпом вниз на смартфоне
+const drawerEl = document.getElementById("infoDrawer");
+const drawerContentEl = document.getElementById("drawerContent");
+let touchStartY = 0;
+let touchCurrentY = 0;
+let isDraggingDrawer = false;
+
+drawerEl.addEventListener("touchstart", (e) => {
+  // Свайп работает, если тянем за верхнюю часть или список прокручен в самый верх
+  if (drawerContentEl.scrollTop <= 0) {
+    touchStartY = e.touches[0].clientY;
+    isDraggingDrawer = true;
+    drawerEl.style.transition = "none";
+  }
+}, { passive: true });
+
+drawerEl.addEventListener("touchmove", (e) => {
+  if (!isDraggingDrawer) return;
+  touchCurrentY = e.touches[0].clientY;
+  const deltaY = touchCurrentY - touchStartY;
+  if (deltaY > 0) {
+    drawerEl.style.transform = `translateY(${deltaY}px)`;
+  }
+}, { passive: true });
+
+drawerEl.addEventListener("touchend", () => {
+  if (!isDraggingDrawer) return;
+  isDraggingDrawer = false;
+  drawerEl.style.transition = "";
+  const deltaY = touchCurrentY - touchStartY;
+
+  if (deltaY > 90) {
+    drawerEl.classList.add("closed");
+  }
+  drawerEl.style.transform = "";
+  touchStartY = 0;
+  touchCurrentY = 0;
+});
+
 
 document.querySelectorAll(".filter-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
